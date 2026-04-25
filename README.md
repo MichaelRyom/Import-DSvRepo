@@ -2,7 +2,7 @@
 
 Wrapper script that imports a [DSvClient](https://github.com/MichaelRyom/DSvClient)-downloaded
 VMware repository into vCenter in one go. Calls into the
-[DSvRepoImport](../DSvRepoImport/) PowerShell module.
+[DSvRepoImport](/DSvRepoImport/) PowerShell module.
 
 ## What it does
 
