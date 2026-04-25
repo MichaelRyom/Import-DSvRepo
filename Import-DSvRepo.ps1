@@ -2,7 +2,7 @@
 # Imports vSAN HCL, vSAN Release Catalog, VCG compatibility data, and offline depot bundles
 # from a DSvClient-downloaded VMware repo into vCenter.
 
-#Requires -Modules VMwareRepoImport
+#Requires -Modules DSvRepoImport
 
 param(
     [Parameter(Mandatory)]

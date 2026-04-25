@@ -1,8 +1,8 @@
-# Import-VMwareRepo
+# Import-DSvRepo
 
 Wrapper script that imports a [DSvClient](https://github.com/MichaelRyom/DSvClient)-downloaded
 VMware repository into vCenter in one go. Calls into the
-[VMwareRepoImport](../VMwareRepoImport/) PowerShell module.
+[DSvRepoImport](../DSvRepoImport/) PowerShell module.
 
 ## What it does
 
@@ -21,7 +21,7 @@ VCSA appliance updates (`valm/`) are **not** included in this flow because patch
 ## Requirements
 
 - **Windows PowerShell 5.1**
-- The [VMwareRepoImport](../VMwareRepoImport/) module installed in `$env:PSModulePath`.
+- The [DSvRepoImport](../DSvRepoImport/) module installed in `$env:PSModulePath`.
   - Pulls in PowerCLI (`VMware.VimAutomation.Core`, `VMware.VimAutomation.Cis.Core`, `VMware.VimAutomation.Storage`), `WinSCP` and `Posh-SSH` as dependencies.
 - A DSv repo on disk that includes some or all of:
   - `all.json` / `results.json` / `vvs_data.gz`
@@ -31,32 +31,32 @@ VCSA appliance updates (`valm/`) are **not** included in this flow because patch
 ## Installation
 
 ```powershell
-# Install the module first (see ../VMwareRepoImport/README.md)
+# Install the module first (see ../DSvRepoImport/README.md)
 
 # Drop the script anywhere
-Copy-Item .\Import-VMwareRepo.ps1 "$env:USERPROFILE\Scripts\"
+Copy-Item .\Import-DSvRepo.ps1 "$env:USERPROFILE\Scripts\"
 ```
 
 ## Usage
 
 ```powershell
 # Import everything
-.\Import-VMwareRepo.ps1 -VCenterServer vcsa.domain.local -RepoPath "D:\VMware-repo"
+.\Import-DSvRepo.ps1 -VCenterServer vcsa.domain.local -RepoPath "D:\VMware-repo"
 
 # Only ESXi 8.0.3 (any patch level)
-.\Import-VMwareRepo.ps1 -VCenterServer vcsa.domain.local -RepoPath "D:\VMware-repo" `
+.\Import-DSvRepo.ps1 -VCenterServer vcsa.domain.local -RepoPath "D:\VMware-repo" `
     -VersionFilter '*8.0.3*'
 
 # Only one specific ESXi build
-.\Import-VMwareRepo.ps1 -VCenterServer vcsa.domain.local -RepoPath "D:\VMware-repo" `
+.\Import-DSvRepo.ps1 -VCenterServer vcsa.domain.local -RepoPath "D:\VMware-repo" `
     -VersionFilter '*8.0.3*' -BuildFilter '25205845'
 
 # Combine multiple depot types
-.\Import-VMwareRepo.ps1 -VCenterServer vcsa.domain.local -RepoPath "D:\VMware-repo" `
+.\Import-DSvRepo.ps1 -VCenterServer vcsa.domain.local -RepoPath "D:\VMware-repo" `
     -VersionFilter @('*8.0.3*','*8.0-Addon*','*8.0-IOVP*','*8.0-vmtools*')
 
 # Wipe previously imported DSv depots before importing
-.\Import-VMwareRepo.ps1 -VCenterServer vcsa.domain.local -RepoPath "D:\VMware-repo" `
+.\Import-DSvRepo.ps1 -VCenterServer vcsa.domain.local -RepoPath "D:\VMware-repo" `
     -VersionFilter '*8.0.3*' -CleanupBeforeImport
 ```
 
@@ -86,4 +86,4 @@ You will be prompted for two sets of credentials at startup:
 ## Module reference
 
 For details on the underlying functions, parameters, the bundle repackaging
-strategy and per-depot-type behavior, see [VMwareRepoImport README](../VMwareRepoImport/README.md).
+strategy and per-depot-type behavior, see [DSvRepoImport README](../DSvRepoImport/README.md).
