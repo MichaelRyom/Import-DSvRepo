@@ -2,7 +2,7 @@
 
 Wrapper script that imports a [DSvClient](https://github.com/MichaelRyom/DSvClient)-downloaded
 VMware repository into vCenter in one go. Calls into the
-[DSvRepoImport](/DSvRepoImport/) PowerShell module.
+[DSvRepoImport](https://github.com/MichaelRyom/Import-DSvRepo) PowerShell module.
 
 ## What it does
 
@@ -21,7 +21,7 @@ VCSA appliance updates (`valm/`) are **not** included in this flow because patch
 ## Requirements
 
 - **Windows PowerShell 5.1**
-- The [DSvRepoImport](../DSvRepoImport/) module installed in `$env:PSModulePath`.
+- The [DSvRepoImport](https://github.com/MichaelRyom/Import-DSvRepo) module installed in `$env:PSModulePath`.
   - Pulls in PowerCLI (`VMware.VimAutomation.Core`, `VMware.VimAutomation.Cis.Core`, `VMware.VimAutomation.Storage`), `WinSCP` and `Posh-SSH` as dependencies.
 - A DSv repo on disk that includes some or all of:
   - `all.json` / `results.json` / `vvs_data.gz`
